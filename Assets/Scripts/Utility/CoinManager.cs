@@ -36,4 +36,8 @@ public class CoinManager : MonoBehaviour
         }
         return false;
     }
+    public void DebugClearCoins()
+    {
+        PlayerPrefs.DeleteKey("TotalCoins");
+    }
 }

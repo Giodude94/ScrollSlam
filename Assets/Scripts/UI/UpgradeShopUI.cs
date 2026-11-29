@@ -10,6 +10,8 @@ public class UpgradeShopUI : MonoBehaviour
     [SerializeField] private UpgradeCardUI upgradeCardPrefab;
     [SerializeField] private TextMeshProUGUI coinBalanceText;
 
+    //public static UpgradeShopUI Instance { get; private set; }
+    //[SerializeField] private ShopUI shopUI;
     private void OnEnable()
     {
         RefreshShop();

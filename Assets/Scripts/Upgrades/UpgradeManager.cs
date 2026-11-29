@@ -9,6 +9,9 @@ public class UpgradeManager : MonoBehaviour
     [Header("Upgrades")]
     [SerializeField] private UpgradeData[] upgrades;
 
+
+    //private UpgradeShopUI shop;
+
     //Power-Ups
     private int currSlams = 0;
     private int currSpeed = 0;
@@ -53,9 +56,19 @@ public class UpgradeManager : MonoBehaviour
             upgrade.level = PlayerPrefs.GetInt(key, 0);
         
         }
-        currSlams = PlayerPrefs.GetInt("SlamLevel");
-        currSpeed = PlayerPrefs.GetInt("SpeedLevel");
+    }
+    public void DebugClearUpgradeLevels()
+    {
+        foreach (var upgrade in upgrades)
+        {
+            //Using Upgrade type as a unique naming value for upgrades.
+            string key = "Upgrade_" + upgrade.definition.upgradeType.ToString();
 
+            upgrade.level = 0;
+            PlayerPrefs.SetInt(key, 0);
+        }
+
+        PlayerPrefs.Save() ;
     }
 
     public UpgradeData[] GetAllUpgrades()

@@ -16,6 +16,8 @@ public class UpgradeCardUI : MonoBehaviour
     private UpgradeData upgrade;
     private UpgradeShopUI shop;
 
+
+
     public void Setup(UpgradeData upgradeData,UpgradeShopUI shopUI)
     {
         upgrade = upgradeData;
@@ -34,7 +36,7 @@ public class UpgradeCardUI : MonoBehaviour
     {
         if (upgrade == null || upgrade.definition == null)
             return;
-
+        Debug.Log("Test");
         UpgradeDefinition definition = upgrade.definition;
 
         nameText.text = definition.displayName;
@@ -97,4 +99,5 @@ public class UpgradeCardUI : MonoBehaviour
             Refresh();
         }
     }
+
 }
